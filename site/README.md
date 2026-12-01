@@ -90,7 +90,7 @@ Day camp ($249), college service trips ($250), sibling discounts, and the 50%-is
 **These are written as what a well-run camp does, not as verified statements about JRVC.** They must be confirmed by Kevin before publishing. If any is wrong, the page is worse than the silence it replaced. The ACA answer is deliberately hedged — replace it with a plain yes or no.
 
 ### Organizations and identifiers
-- **EIN `56-0640109` is a placeholder.** Use the camp's real EIN on `get-involved.html` and `privacy.html`.
+- **Camp-supplied EIN:** `56-1622102`; currently shown on `get-involved.html`.
 - **Director:** I resolved the site's contradiction (director's statement signed *Phil Hardy*, contact page listing *Kevin Russell*) in favour of Kevin Russell, who appears as current ED on `/contact-us`, `/service-trips`, and `/book-online`. Confirm, and update `about.html`.
 
 ### Forms
