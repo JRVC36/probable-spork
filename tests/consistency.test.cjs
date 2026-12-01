@@ -114,3 +114,8 @@ test('Facilities meal rate has a contrast callout and no longer promotes climbin
  assert.ok(css.includes('color: var(--ink);'));
  assert.ok(!read('mission-trips.html').includes('no rental charge for the climbing wall'));
 });
+test('donation page shows the camp-supplied EIN',()=>{
+ const giving=read('get-involved.html');
+ assert.ok(giving.includes('EIN 56-1622102'));
+ assert.ok(!giving.includes('56-0640109'));
+});
