@@ -38,6 +38,10 @@ test('summer staff form covers application sections and posts to the staff handl
   }
   assert.ok(page.includes('data-form="staff_application"'));
   assert.ok(page.includes('data-turnstile-action="staff_application"'));
+  const lowerSection = page.slice(page.indexOf('<section class="section-flush-top">'));
+  assert.ok(lowerSection.includes('class="shell shell-wide"'));
+  assert.ok(!lowerSection.includes('<aside>'));
+  assert.ok(!lowerSection.includes('class="facts-card"'));
   const involved = read('get-involved.html');
   assert.equal((involved.match(/href="summer-staff\.html"/g) || []).length, 2);
   assert.ok(!involved.includes('mailto:kevin@jrvc.org?subject=Summer%20staff%202027'));
