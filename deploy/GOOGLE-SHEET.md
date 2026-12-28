@@ -1,6 +1,6 @@
-# Website Forms → 5 Separate Google Sheets + Email Setup
+# Website Forms → Separate Google Sheets + Email Setup
 
-All **5 separate Google Sheets** have already been created in your Google Drive with their formatted header rows (`#e8dfcd` sand header, bold labels, frozen top row):
+All **6 separate Google Sheets** are routed by the Apps Script handler. The existing five sheets are already configured; the summer staff application sheet was created for this form:
 
 1. **Camper Registrations (`register.html`)**
    - **Sheet:** [JRVC Website — Camper Registrations 2026](https://docs.google.com/spreadsheets/d/17aeWZVJoGTIb7XWhFJFZVkwO1dfiHqcAQpVFpl5nAvI/edit)
@@ -27,11 +27,17 @@ All **5 separate Google Sheets** have already been created in your Google Drive 
    - **ID:** `158yCHNPupvhBcvsPMPycVNCzhOFnCw_LcDXJOPmAN4w`
    - **Behavior:** Appends row → emails `kevin@jrvc.org`.
 
+6. **Summer Staff Applications (`summer-staff.html`)**
+   - **Sheet:** [JRVC Summer Staff Applications](https://docs.google.com/spreadsheets/d/1qf5vBxzHIftKweeqGOFpMSyQR20FnRGdgPHHuYz-8tM/edit)
+   - **ID:** `1qf5vBxzHIftKweeqGOFpMSyQR20FnRGdgPHHuYz-8tM`
+   - **Behavior:** Appends application → emails a notification with applicant contact details and a link to the restricted sheet (not the application’s sensitive answers).
+   - **Access:** Only the camp account currently has permission; review access periodically because applications contain personal information.
+
 ---
 
 ## Quick 3-Minute Setup
 
-Because `deploy/apps-script/Code.gs` already has all **5 separate Spreadsheet IDs** and the shared `SECRET` (`jrvc_2026_0842e65cca05b7011542ac74b693378881f166b1a41c6364`) built in, you only need to deploy it once (or you can deploy it inside each of the 5 sheets separately if you prefer 5 separate `/exec` URLs).
+`deploy/apps-script/Code.gs` contains all **6 Spreadsheet IDs** and the shared `SECRET` (`jrvc_2026_0842e65cca05b7011542ac74b693378881f166b1a41c6364`). The staff sheet and headers are ready. **The currently published Apps Script web app must be updated before staff applications can be submitted:** paste in the updated script, save, then edit the existing deployment to use a new version (or create a new deployment and update `ENDPOINT_DEFAULT` in `build.mjs` to that `/exec` URL).
 
 ### 1. Paste `deploy/apps-script/Code.gs` into Apps Script
 
@@ -40,7 +46,7 @@ Because `deploy/apps-script/Code.gs` already has all **5 separate Spreadsheet ID
 3. Delete the placeholder `function myFunction() {}` and paste the entire contents of [`deploy/apps-script/Code.gs`](apps-script/Code.gs)
 4. Click the **Save** icon (`Ctrl+S` / `Cmd+S`)
 
-### 2. Authorize `setupSheet`
+### 2. Authorize `setupSheet` (if needed)
 
 1. In the toolbar dropdown at the top of Apps Script, select **`setupSheet`** and click **Run**
 2. Click **Review permissions** → choose your Google account → **Advanced** → **Go to Untitled project (unsafe)** → **Allow**
@@ -56,12 +62,10 @@ Because `deploy/apps-script/Code.gs` already has all **5 separate Spreadsheet ID
    - **Who has access:** **Anyone**
 4. Click **Deploy** and copy the **Web app URL** (ends in `/exec`)
 
-### 4. Give us the `/exec` URL (or paste it into `build.mjs`)
+### 4. Publish the updated handler
 
-Either paste the `/exec` URL right here in chat and we will wire it in, build, commit, and merge for you, or set it in `build.mjs`:
+The website currently points to the existing shared Apps Script `/exec` URL in `build.mjs`. In Apps Script, open **Deploy → Manage deployments**, edit the web-app deployment, choose **New version**, and deploy. Keep the same URL if editing the existing deployment. If you create a new deployment instead, replace `ENDPOINT_DEFAULT` in `build.mjs` with the new `/exec` URL and rebuild the site.
 
-```js
-const ENDPOINT_DEFAULT = "https://script.google.com/macros/s/AKfycb.../exec";
-```
+After deployment, verify the handler’s `doGet` health check, then submit a test staff application and confirm it appears in the Applications tab and the notification email arrives. Do not announce the form as live until this deployment/test is complete.
 
-*(If you ever want 5 separate Web App deployments in addition to the 5 separate Google Sheets, you can paste `deploy/apps-script/Code.gs` into each of the 5 sheets and set `ENDPOINT_REGISTRATION`, `ENDPOINT_RETREATS`, `ENDPOINT_MISSIONS`, `ENDPOINT_CONTACT`, and `ENDPOINT_NEWSLETTER` individually in `build.mjs`.)*
+*(If using separate Web App deployments, set the relevant endpoint constants individually in `build.mjs`; the shared deployment is the intended setup.)*

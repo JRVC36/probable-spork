@@ -1,7 +1,7 @@
 /**
- * JRVC — Website Forms → 5 Separate Google Sheets + Email Notifications
+ * JRVC — Website Forms → 6 Separate Google Sheets + Email Notifications
  * ---------------------------------------------------------------------------
- * Routes each of the 5 website forms to its own dedicated Google Sheet in
+ * Routes each of the 6 website forms to its own dedicated Google Sheet in
  * Google Drive, emails kevin@jrvc.org on each submission, and automatically
  * replies to summer-camp parents with the two health PDFs attached.
  *
@@ -11,13 +11,13 @@
  *   3. Mission Trip Inquiries    : 1hH2vkYJA6TLFvsC6bw9uQoWV0-zAjrGdG_iEXRXuP8A
  *   4. Contact Messages          : 11xcJ3W0349-BV7-7XC0JhCR3rPnvYJGaBznx4FsqKyA
  *   5. Newsletter Signups        : 158yCHNPupvhBcvsPMPycVNCzhOFnCw_LcDXJOPmAN4w
+ *   6. Summer Staff Applications : 1qf5vBxzHIftKweeqGOFpMSyQR20FnRGdgPHHuYz-8tM
  *
  * You can either:
  *   • Deploy THIS file once (it writes each form into its own separate Google
  *     Sheet above via SpreadsheetApp.openById), OR
- *   • Deploy 5 separate Web Apps (one inside each of the 5 Google Sheets) and
- *     paste their 5 /exec URLs into ENDPOINT_REGISTRATION, ENDPOINT_RETREATS,
- *     ENDPOINT_MISSIONS, ENDPOINT_CONTACT, and ENDPOINT_NEWSLETTER in build.mjs.
+ *   • Deploy separate Web Apps (one inside each Google Sheet) and set the
+ *     corresponding endpoint constants in build.mjs (including ENDPOINT_STAFF).
  */
 
 // ---------------------------------------------------------------------------
@@ -169,6 +169,58 @@ const FORMS = {
       { key: '_status',    label: 'Status' },
     ],
   },
+
+  staff_application: {
+    spreadsheetId: '1qf5vBxzHIftKweeqGOFpMSyQR20FnRGdgPHHuYz-8tM',
+    sheetName: 'Applications',
+    required: ['applicant_name', 'dob', 'email', 'phone', 'faith_journey', 'roles', 'availability', 'emergency_name', 'emergency_phone', 'ref1', 'ref2', 'statement', 'agreement', 'signature', 'signed_date'],
+    defaultStatus: 'New',
+    subject: function (data) {
+      return 'Summer staff application — ' + (data.applicant_name || 'Applicant');
+    },
+    notifyBody: function (data) {
+      return 'A summer staff application was received for ' + (data.applicant_name || 'an applicant') + '.\n\nContact: ' + (data.email || '') + ' | ' + (data.phone || '') + '\nReview the restricted Applications sheet: https://docs.google.com/spreadsheets/d/1qf5vBxzHIftKweeqGOFpMSyQR20FnRGdgPHHuYz-8tM/edit';
+    },
+    columns: [
+      { key: '_timestamp', label: 'Received' },
+      { key: 'applicant_name', label: 'Applicant name' },
+      { key: 'dob', label: 'Date of birth' },
+      { key: 'gender', label: 'Gender' },
+      { key: 'email', label: 'Email' },
+      { key: 'phone', label: 'Phone' },
+      { key: 'address', label: 'Address' },
+      { key: 'city', label: 'City' },
+      { key: 'state', label: 'State' },
+      { key: 'zip', label: 'ZIP' },
+      { key: 'church', label: 'Church' },
+      { key: 'denomination', label: 'Denomination' },
+      { key: 'pastor', label: 'Pastor' },
+      { key: 'pastor_contact', label: 'Pastor contact' },
+      { key: 'church_years', label: 'Years involved in church' },
+      { key: 'faith_journey', label: 'Faith journey and service motivation' },
+      { key: 'roles', label: 'Roles interested in' },
+      { key: 'age_groups', label: 'Preferred age groups' },
+      { key: 'camp_experience', label: 'Prior camp experience' },
+      { key: 'experience', label: 'Relevant experience' },
+      { key: 'certifications', label: 'Certifications' },
+      { key: 'skills', label: 'Special skills' },
+      { key: 'walk_two_miles', label: 'Can walk up to two miles in varied terrain' },
+      { key: 'lift_25', label: 'Can lift up to 25 pounds and participate in physical activities' },
+      { key: 'medical_concerns', label: 'Medical concerns or accommodations' },
+      { key: 'availability', label: 'Availability / sessions' },
+      { key: 'weekend_evening', label: 'Weekend and evening availability' },
+      { key: 'emergency_name', label: 'Emergency contact name' },
+      { key: 'emergency_relationship', label: 'Emergency contact relationship' },
+      { key: 'emergency_phone', label: 'Emergency contact phone' },
+      { key: 'ref1', label: 'Reference 1 name / relationship / phone / email' },
+      { key: 'ref2', label: 'Reference 2 name / relationship / phone / email' },
+      { key: 'statement', label: 'Personal statement' },
+      { key: 'agreement', label: 'Agreement accepted' },
+      { key: 'signature', label: 'Electronic signature' },
+      { key: 'signed_date', label: 'Signature date' },
+      { key: '_status', label: 'Status' },
+    ],
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -205,6 +257,10 @@ function doPost(e) {
     // Always gate the existing handler before persistence or notifications.
     if (!verifyTurnstile_(data['cf-turnstile-response'], formKey)) {
       return respond_(false, 'verification_failed', {}, wantsHtml);
+    }
+
+    if (formKey === 'staff_application' && String(data.roles_other || '').trim()) {
+      data.roles = [data.roles || '', 'Other: ' + String(data.roles_other).trim()].filter(Boolean).join(' | ');
     }
 
     var missing = cfg.required.filter(function (k) {
@@ -245,7 +301,7 @@ function doPost(e) {
         var mailOpts = {
           to: NOTIFY_EMAIL,
           subject: cfg.subject(data),
-          body: cfg.columns.map(function (c, i) {
+          body: cfg.notifyBody ? cfg.notifyBody(data) : cfg.columns.map(function (c, i) {
             return c.label + ': ' + (c.key === '_timestamp' ? now : row[i]);
           }).join('\n'),
         };
@@ -449,7 +505,7 @@ function json_(obj) {
 
 /**
  * Run this ONCE from the Apps Script editor to authorise Spreadsheet, Mail,
- * and Drive access and verify all 5 Google Sheets + both health PDFs.
+ * and Drive access and verify all 6 Google Sheets + both health PDFs.
  */
 function setupSheet() {
   var summary = [];
@@ -476,13 +532,13 @@ function setupSheet() {
   // Reference MailApp so Google prompts for email permission during setupSheet()
   var quota = MailApp.getRemainingDailyQuota();
 
-  Logger.log('Verified 5 separate Google Sheets: ' + summary.join(', '));
+  Logger.log('Verified ' + Object.keys(FORMS).length + ' separate Google Sheets: ' + summary.join(', '));
   Logger.log('Verified attachments: ' + loaded.join(', '));
   Logger.log('Remaining daily email quota: ' + quota);
 
   try {
     SpreadsheetApp.getUi().alert(
-      'All 5 separate Google Sheets are ready!\n\n' +
+      'All 6 separate Google Sheets are ready!\n\n' +
       '• ' + summary.join('\n• ') + '\n\n' +
       'Verified parent email PDF attachments:\n• ' + loaded.join('\n• ') + '\n\n' +
       'Remaining daily email quota: ' + quota

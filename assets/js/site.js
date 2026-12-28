@@ -140,6 +140,11 @@
     var endpoint = form.getAttribute("data-endpoint");
 
     form.addEventListener("submit", function (e) {
+      if (form.getAttribute("data-form") === "staff_application") {
+        var roleOptions = form.querySelectorAll('input[name="roles"]');
+        var selectedRole = form.querySelector('input[name="roles"]:checked');
+        if (roleOptions.length) roleOptions[0].setCustomValidity(selectedRole ? "" : "Choose at least one role or area of interest.");
+      }
       if (!form.checkValidity()) {
         e.preventDefault();
         form.reportValidity();
