@@ -22,16 +22,17 @@ const SITE = {
 
 /* ---------------------------------------------------------------------------
    Form endpoints & Google Tag Manager analytics.
-   Each of the 5 website forms writes to its own separate Google Sheet:
+   Each website form writes to its own separate Google Sheet:
      1. Camper Registrations : 17aeWZVJoGTIb7XWhFJFZVkwO1dfiHqcAQpVFpl5nAvI
      2. Retreat Inquiries    : 184KUGM_9Ri-oUM_tE_FX_zG4jyfOl2nkwCWufJNZo6Y
      3. Mission Inquiries    : 1hH2vkYJA6TLFvsC6bw9uQoWV0-zAjrGdG_iEXRXuP8A
      4. Contact Messages     : 11xcJ3W0349-BV7-7XC0JhCR3rPnvYJGaBznx4FsqKyA
      5. Newsletter Signups   : 158yCHNPupvhBcvsPMPycVNCzhOFnCw_LcDXJOPmAN4w
+     6. Summer Staff Applications : 1qf5vBxzHIftKweeqGOFpMSyQR20FnRGdgPHHuYz-8tM
 
    Paste the Apps Script Web App URL (ends in /exec) into ENDPOINT_DEFAULT
    (if using deploy/apps-script/Code.gs, which routes each form to its own
-   separate Google Sheet), or paste 5 separate /exec URLs below.
+   separate Google Sheet), or paste separate /exec URLs below.
    See deploy/GOOGLE-SHEET.md.
 --------------------------------------------------------------------------- */
 const FORM_SECRET = "jrvc_2026_0842e65cca05b7011542ac74b693378881f166b1a41c6364";
@@ -43,6 +44,7 @@ const ENDPOINT_RETREATS     = "" || ENDPOINT_DEFAULT;
 const ENDPOINT_MISSIONS     = "" || ENDPOINT_DEFAULT;
 const ENDPOINT_CONTACT      = "" || ENDPOINT_DEFAULT;
 const ENDPOINT_NEWSLETTER   = "" || ENDPOINT_DEFAULT;
+const ENDPOINT_STAFF         = "" || ENDPOINT_DEFAULT;
 // Public Google Tag Manager container ID. A published GA4 Google tag must be
 // configured in this GTM container for page views to reach Analytics.
 const GOOGLE_TAG_MANAGER_ID = "GTM-KM869M7R";
@@ -55,6 +57,7 @@ const ENDPOINTS = {
   __ENDPOINT_MISSIONS__: ENDPOINT_MISSIONS,
   __ENDPOINT_CONTACT__: ENDPOINT_CONTACT,
   __ENDPOINT_NEWSLETTER__: ENDPOINT_NEWSLETTER,
+  __ENDPOINT_STAFF__: ENDPOINT_STAFF,
 };
 
 const NAV = [
@@ -144,6 +147,7 @@ const PAGES = [
   { slug: "mission-trips", file: "mission-trips.html", nav: "mission-trips.html", ogImage: "assets/img/valley-road.jpg", title: "Youth & College Mission Trips in Appalachia", desc: "All-inclusive mission trips for youth groups and college teams in the Southern Appalachian Mountains. Serving others, built around your group." },
   { slug: "facilities", file: "facilities.html", nav: "facilities.html", ogImage: "assets/img/aerial-overhead.jpg", title: "Lodging & Meeting Facilities", desc: "Modern accessible living units, cabins, primitive outpost, and meeting space across 150 acres beside the Johns River." },
   { slug: "get-involved", file: "get-involved.html", nav: "get-involved.html", ogImage: "assets/img/valley-road.jpg", title: "Give, Volunteer & Work at Camp", desc: "Fund a campership, join a work weekend, or spend a summer on staff at Johns River Valley Camp." },
+  { slug: "summer-staff", file: "summer-staff.html", nav: "", ogImage: "assets/img/valley-road.jpg", title: "Summer Staff Application", desc: "Apply to serve on the summer staff at Johns River Valley Camp." },
   { slug: "about", file: "about.html", nav: "about.html", ogImage: "assets/img/chapel.jpg", title: "About JRVC — Outdoor Ministry Since 1936", desc: "Johns River Valley Camp is the outdoor ministry site of the Southern Conference, United Church of Christ. Our mission, Statement of Faith, our place, and our people." },
   { slug: "faq", file: "faq.html", nav: "", ogImage: "assets/img/valley-road.jpg", title: "Frequently Asked Questions", desc: "Tuition, drop-off times, packing lists, staff screening, allergies, financial aid, and everything else families ask before camp." },
   { slug: "register", file: "register.html", nav: "", ogImage: "assets/img/lodge-front.jpg", title: "Register for 2027 Summer Camp", desc: "Register for a 2027 JRVC summer session. Deposit, cancellation policy, and what happens next." },
@@ -332,7 +336,7 @@ function head(p) {
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=${assetVersion}">${analytics}${jsonLd}
-${["register", "retreats", "mission-trips", "visit", "get-involved"].includes(p.slug) ? `<script src="assets/js/turnstile.js?v=${assetVersion}" defer></script>
+${["register", "retreats", "mission-trips", "visit", "get-involved", "summer-staff"].includes(p.slug) ? `<script src="assets/js/turnstile.js?v=${assetVersion}" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=jrvcTurnstileReady&amp;render=explicit" defer></script>` : ""}
 ${p.slug === "get-involved" ? '<script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js" defer></script>' : ""}
 </head>

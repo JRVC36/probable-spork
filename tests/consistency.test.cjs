@@ -85,7 +85,7 @@ test('2027 camp FAQ and gallery do not imply a JRVC day-camp program',()=>{
  assert.ok(read('mission-trips.html').includes('running children&rsquo;s day camps'));
 });
 test('rendered phone links and contact/registration form endpoints are valid',()=>{
- const pages=['index.html','about.html','faq.html','facilities.html','get-involved.html','mission-trips.html','privacy.html','register.html','retreats.html','summer-camp.html','visit.html'];
+ const pages=['index.html','about.html','faq.html','facilities.html','get-involved.html','mission-trips.html','privacy.html','register.html','retreats.html','summer-camp.html','summer-staff.html','visit.html'];
  for(const page of pages){
   const html=read(page);
   assert.ok(!html.includes('about:invalid'),page);
@@ -93,7 +93,7 @@ test('rendered phone links and contact/registration form endpoints are valid',()
  }
  const home=read('index.html');
  assert.ok(home.includes('class="head-phone" href="tel:+18283875736"'));
- const forms={ 'register.html':'registration','retreats.html':'retreat','mission-trips.html':'mission','visit.html':'contact','get-involved.html':'newsletter' };
+ const forms={ 'register.html':'registration','retreats.html':'retreat','mission-trips.html':'mission','visit.html':'contact','get-involved.html':'newsletter','summer-staff.html':'staff_application' };
  for(const [page,name] of Object.entries(forms)){
   const html=read(page);
   assert.ok(html.includes('action="https://script.google.com/macros/s/'),page+' form action');

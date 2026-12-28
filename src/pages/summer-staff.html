@@ -1,0 +1,177 @@
+<main id="main">
+
+<section class="page-head">
+  <img class="hero-img" src="assets/img/valley-road.jpg" alt="The road through the Johns River valley at Johns River Valley Camp" width="1400" height="787" fetchpriority="high" decoding="async">
+  <div class="shell">
+    <ol class="crumbs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="get-involved.html">Get Involved</a></li>
+      <li>Summer staff application</li>
+    </ol>
+    <p class="eyebrow">Summer 2027 · Work here</p>
+    <h1>Summer staff application.</h1>
+    <p class="lede">Tell us about yourself, your experience, and when you’re available. We’ll follow up about roles and next steps. Fields marked <span class="req">*</span> are required.</p>
+  </div>
+</section>
+
+<section class="section-flush-top">
+  <div class="shell">
+    <div class="split split--form">
+      <div class="form-card">
+        <h2 class="h2-tight">Your application</h2>
+        <p class="hint">Your application is sent to the camp and stored in a restricted staff-application spreadsheet. Please don’t include sensitive medical details beyond what is needed to answer the questions below.</p>
+        <form method="post"
+              action="__ENDPOINT_STAFF__"
+              data-endpoint="__ENDPOINT_STAFF__"
+              data-form="staff_application"
+              data-secret="__FORM_SECRET__"
+              data-success="Application received."
+              data-success-detail="The camp will review your application and contact you about next steps. For questions, call 828-387-5736."
+              data-fail="We could not save your application. Please call 828-387-5736 or email kevin@jrvc.org."
+              novalidate>
+          <input type="hidden" name="_form" value="staff_application">
+          <input type="hidden" name="_secret" value="__FORM_SECRET__">
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">About you</legend>
+            <div class="field">
+              <label for="staff-name">Full name <span class="req">*</span></label>
+              <input type="text" id="staff-name" name="applicant_name" autocomplete="name" required maxlength="160">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="staff-dob">Date of birth <span class="req">*</span></label>
+                <input type="date" id="staff-dob" name="dob" autocomplete="bday" required>
+              </div>
+              <div class="field">
+                <label for="staff-gender">Gender</label>
+                <input type="text" id="staff-gender" name="gender" maxlength="100">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="staff-email">Email <span class="req">*</span></label>
+                <input type="email" id="staff-email" name="email" autocomplete="email" required maxlength="254">
+              </div>
+              <div class="field">
+                <label for="staff-phone">Phone <span class="req">*</span></label>
+                <input type="tel" id="staff-phone" name="phone" autocomplete="tel" required maxlength="40">
+              </div>
+            </div>
+            <div class="field">
+              <label for="staff-address">Street address</label>
+              <input type="text" id="staff-address" name="address" autocomplete="street-address" maxlength="200">
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="staff-city">City</label><input type="text" id="staff-city" name="city" autocomplete="address-level2" maxlength="100"></div>
+              <div class="field-row">
+                <div class="field"><label for="staff-state">State</label><input type="text" id="staff-state" name="state" autocomplete="address-level1" maxlength="60"></div>
+                <div class="field"><label for="staff-zip">ZIP</label><input type="text" id="staff-zip" name="zip" autocomplete="postal-code" maxlength="20"></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">Faith and church background</legend>
+            <div class="field-row">
+              <div class="field"><label for="staff-church">Church</label><input type="text" id="staff-church" name="church" maxlength="160"></div>
+              <div class="field"><label for="staff-denomination">Denomination</label><input type="text" id="staff-denomination" name="denomination" maxlength="120"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="staff-pastor">Pastor’s name</label><input type="text" id="staff-pastor" name="pastor" maxlength="160"></div>
+              <div class="field"><label for="staff-pastor-contact">Pastor’s email or phone</label><input type="text" id="staff-pastor-contact" name="pastor_contact" maxlength="200"></div>
+            </div>
+            <div class="field"><label for="church-years">How long have you been involved in your church or faith community?</label><input type="text" id="church-years" name="church_years" maxlength="200"></div>
+            <div class="field"><label for="faith-journey">Tell us about your faith journey and what motivates you to serve at camp. <span class="req">*</span></label><textarea id="faith-journey" name="faith_journey" rows="5" maxlength="5000" required></textarea></div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">Roles and age groups</legend>
+            <p class="hint">Select all roles you’d like to be considered for. You can also describe other interests below.</p>
+            <div class="radio-group">
+              <label class="check-opt"><input type="checkbox" name="roles" value="Resident counselor"> Resident counselor</label>
+              <label class="check-opt"><input type="checkbox" name="roles" value="Archery instructor"> Archery instructor</label>
+              <label class="check-opt"><input type="checkbox" name="roles" value="Lifeguard"> Lifeguard</label>
+              <label class="check-opt"><input type="checkbox" name="roles" value="Climbing instructor"> Climbing instructor</label>
+              <label class="check-opt"><input type="checkbox" name="roles" value="Canoe / kayak instructor"> Canoe / kayak instructor</label>
+              <label class="check-opt"><input type="checkbox" name="roles" value="Other activity specialist"> Other activity specialist</label>
+            </div>
+            <div class="field mt-1"><label for="staff-roles-other">Other role or activity interests</label><input type="text" id="staff-roles-other" name="roles_other" maxlength="300"></div>
+            <p class="hint">Preferred camper age groups (select any):</p>
+            <div class="radio-group">
+              <label class="check-opt"><input type="checkbox" name="age_groups" value="Elementary"> Elementary</label>
+              <label class="check-opt"><input type="checkbox" name="age_groups" value="Middle school"> Middle school</label>
+              <label class="check-opt"><input type="checkbox" name="age_groups" value="High school"> High school</label>
+              <label class="check-opt"><input type="checkbox" name="age_groups" value="Adults / families"> Adults / families</label>
+              <label class="check-opt"><input type="checkbox" name="age_groups" value="Open to any age group"> Open to any age group</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">Experience and qualifications</legend>
+            <div class="field"><label for="camp-experience">Have you attended or worked at a camp before? Tell us where and what you did.</label><textarea id="camp-experience" name="camp_experience" rows="3" maxlength="3000"></textarea></div>
+            <div class="field"><label for="experience">Relevant work, volunteer, leadership, or childcare experience</label><textarea id="experience" name="experience" rows="4" maxlength="4000"></textarea></div>
+            <div class="field"><label for="certifications">Certifications (for example, lifeguard, CPR, first aid, or activity-specific credentials)</label><textarea id="certifications" name="certifications" rows="3" maxlength="2000"></textarea></div>
+            <div class="field"><label for="skills">Special skills, hobbies, or activities you could share with campers</label><textarea id="skills" name="skills" rows="3" maxlength="2000"></textarea></div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">Physical requirements and availability</legend>
+            <div class="field"><label for="walk-two-miles">Are you able to walk up to two miles over varied terrain? <span class="req">*</span></label><select id="walk-two-miles" name="walk_two_miles" required><option value="">Choose an answer</option><option>Yes</option><option>No</option><option>Would like to discuss</option></select></div>
+            <div class="field"><label for="lift-25">Are you able to lift 25 pounds and participate in physical activities? <span class="req">*</span></label><select id="lift-25" name="lift_25" required><option value="">Choose an answer</option><option>Yes</option><option>No</option><option>Would like to discuss</option></select></div>
+            <div class="field"><label for="medical-concerns">Any medical concerns or accommodations you’d like us to know about?</label><textarea id="medical-concerns" name="medical_concerns" rows="3" maxlength="2000"></textarea><p class="hint">Please share only information relevant to performing the role safely. You may discuss details privately with staff later.</p></div>
+            <div class="field"><label for="availability">List the summer dates or camp sessions when you are available, and any dates you are not available. <span class="req">*</span></label><textarea id="availability" name="availability" rows="4" maxlength="3000" required></textarea></div>
+            <div class="field"><label for="weekend-evening">Can you work weekends and evenings? Note any limits or scheduling needs. <span class="req">*</span></label><textarea id="weekend-evening" name="weekend_evening" rows="3" maxlength="2000" required></textarea></div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">Emergency contact</legend>
+            <div class="field-row">
+              <div class="field"><label for="emergency-name">Full name <span class="req">*</span></label><input type="text" id="emergency-name" name="emergency_name" required maxlength="160"></div>
+              <div class="field"><label for="emergency-relationship">Relationship</label><input type="text" id="emergency-relationship" name="emergency_relationship" maxlength="100"></div>
+            </div>
+            <div class="field"><label for="emergency-phone">Phone <span class="req">*</span></label><input type="tel" id="emergency-phone" name="emergency_phone" required maxlength="40"></div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">References</legend>
+            <p class="hint">Please provide two people who can speak to your character, reliability, or experience. Let them know JRVC may contact them.</p>
+            <div class="field"><label for="ref1">Reference 1 — name, relationship, phone, and email <span class="req">*</span></label><textarea id="ref1" name="ref1" rows="3" maxlength="1000" required></textarea></div>
+            <div class="field"><label for="ref2">Reference 2 — name, relationship, phone, and email <span class="req">*</span></label><textarea id="ref2" name="ref2" rows="3" maxlength="1000" required></textarea></div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="fieldset-legend fieldset-legend--spaced">Personal statement and acknowledgment</legend>
+            <div class="field"><label for="statement">What would you bring to the JRVC summer staff, and what do you hope to learn or contribute this summer? <span class="req">*</span></label><textarea id="statement" name="statement" rows="6" maxlength="6000" required></textarea></div>
+            <div class="field">
+              <label class="check-opt"><input type="checkbox" name="agreement" value="Yes" required><span>I confirm that the information in this application is accurate to the best of my knowledge. I understand that references and a background check are required for summer staff. <span class="req">*</span></span></label>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="signature">Type your full name as your electronic signature <span class="req">*</span></label><input type="text" id="signature" name="signature" autocomplete="name" required maxlength="160"></div>
+              <div class="field"><label for="signed-date">Date <span class="req">*</span></label><input type="date" id="signed-date" name="signed_date" required></div>
+            </div>
+          </fieldset>
+
+          <div aria-hidden="true" class="hp-field"><label for="staff-gotcha">Leave this field blank</label><input type="text" id="staff-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <div class="turnstile-container" id="turnstile-staff_application" data-turnstile-action="staff_application" data-sitekey="0x4AAAAAAGDaf1mnfpcLVWMM"></div>
+          <noscript><p>JavaScript is required for secure bot verification. If you need help applying, call <a href="tel:+18283875736">828-387-5736</a> or email <a href="mailto:kevin@jrvc.org">kevin@jrvc.org</a>.</p></noscript>
+          <button type="submit" class="btn btn-primary btn-block">Submit application</button>
+          <p class="form-status" hidden tabindex="-1" role="status" aria-live="polite"><strong>Application received.</strong> The camp will review your application and contact you about next steps.</p>
+        </form>
+      </div>
+
+      <aside>
+        <div class="facts-card">
+          <p class="eyebrow">Summer staff 2027</p>
+          <h2>Work and grow in the valley.</h2>
+          <p>JRVC hires resident leaders and activity specialists for the summer. Housing and meals are included for the season; staff training takes place before camp sessions begin.</p>
+          <p>Roles may include resident counselor, archery, lifeguarding, climbing, canoeing and kayaking, and other activity specialties.</p>
+          <p class="note">Submitting an application is not an offer of employment. We’ll contact you if we need more information or would like to discuss an interview.</p>
+          <p class="note">Questions? Call <a href="tel:+18283875736">828-387-5736</a> or email <a href="mailto:kevin@jrvc.org">kevin@jrvc.org</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>

@@ -49,8 +49,8 @@ test('actual handler proceeds only after accepted verification',()=>{
  const result=b.context.doPost({postData:{contents:JSON.stringify({_ajax:'1',_form:'newsletter',_secret:secret,email:'test@example.com','cf-turnstile-response':'fresh-token'})}});
  assert.equal(result.ok,true);assert.equal(b.counts().calls,1);assert.equal(b.counts().writes,1);
 });
-test('all five generated forms have matching actions and a single API script',()=>{
- for(const [page,action] of [['register','registration'],['retreats','retreat'],['mission-trips','mission'],['visit','contact'],['get-involved','newsletter']]) {
+test('all six generated forms have matching actions and a single API script',()=>{
+ for(const [page,action] of [['register','registration'],['retreats','retreat'],['mission-trips','mission'],['visit','contact'],['get-involved','newsletter'],['summer-staff','staff_application']]) {
   const html=fs.readFileSync(page+'.html','utf8');
   assert.ok(html.includes('data-turnstile-action="'+action+'"'));
   assert.ok(html.includes('data-sitekey="0x4AAAAAAGDaf1mnfpcLVWMM"'));
